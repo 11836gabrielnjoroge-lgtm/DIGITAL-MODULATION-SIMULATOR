@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Modulation Simulator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="header">
+        <h1>🌊 Digital Modulation Simulator</h1>
+        <p>ASK / FSK / PSK with AWGN Channel & BER Analysis</p>
+    </div>
+
+    <div class="container">
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <h2>Simulation Configuration</h2>
+            
+            <div class="form-group">
+                <label for="num_bits">Number of Bits:</label>
+                <input type="number" id="num_bits" value="100" min="10" max="10000" step="10">
+                <span class="help-text">10-10000</span>
+            </div>
+
+            <div class="form-group">
+                <label for="bit_rate">Bit Rate (bps):</label>
+                <input type="number" id="bit_rate" value="1000" min="100" max="100000" step="100">
+                <span class="help-text">100-100000</span>
+            </div>
+
+            <div class="form-group">
+                <label for="carrier_freq">Carrier Frequency (Hz):</label>
+                <input type="number" id="carrier_freq" value="10000" min="1000" max="100000" step="1000">
+                <span class="help-text">1000-100000</span>
+            </div>
+
+            <div class="form-group">
+                <label for="sampling_rate">Sampling Rate (Hz):</label>
+                <input type="number" id="sampling_rate" value="100000" min="2000" max="1000000" step="1000">
+                <span class="help-text">Must be ≥ 2 × Carrier Freq</span>
+            </div>
+
+            <div class="form-group">
+                <label for="snr_db">SNR (dB):</label>
+                <input type="number" id="snr_db" value="10" min="0" max="30" step="0.5">
+                <span class="help-text">Signal-to-Noise Ratio</span>
+            </div>
+
+            <div class="form-group">
+                <label for="freq_shift">Frequency Shift for FSK (Hz):</label>
+                <input type="number" id="freq_shift" value="5000" min="1000" max="50000" step="1000">
+                <span class="help-text">FSK frequency deviation</span>
+            </div>
+
+            <div class="form-group">
+                <label for="modulation_type">Modulation Type:</label>
+                <select id="modulation_type">
+                    <option value="all">All Schemes (ASK, FSK, PSK)</option>
+                    <option value="ASK">ASK Only</option>
+                    <option value="FSK">FSK Only</option>
+                    <option value="PSK">PSK Only</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="runSimulation()">▶ Run Simulation</button>
+                <button class="btn btn-secondary" onclick="generateComparison()">📊 Compare SNR BER</button>
+                <button class="btn btn-reset" onclick="resetForm()">⟲ Reset</button>
+            </div>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="results-panel">
+            <h2>Results</h2>
+            
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Running simulation...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error" class="error" style="display: none;"></div>
+
+            <!-- Simulation Results -->
+            <div id="results-container" style="display: none;">
+                <div class="results-grid" id="results-grid"></div>
+            </div>
+
+            <!-- Plot Display -->
+            <div id="plot-container" style="display: none;">
+                <h3>Signal Comparison</h3>
+                <img id="plot-image" src="" alt="Signal Plots" style="width: 100%; max-width: 100%; margin-top: 20px;">
+            </div>
+
+            <!-- BER Comparison Chart -->
+            <div id="chart-container" style="display: none; margin-top: 30px;">
+                <h3>BER vs SNR Comparison</h3>
+                <canvas id="comparisonChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>Digital Modulation Simulator v1.0 | Communications Engineering Project</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
